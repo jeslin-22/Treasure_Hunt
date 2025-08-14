@@ -1,0 +1,43 @@
+import java.util.Scanner;
+public class Treasure_Hunt
+{
+    public static void main(String[] args) {
+        int health = 100, coins = 0;
+        boolean gameOver = false;
+        Scanner in = new Scanner(System.in);
+        System.out.println("Treasure Hunt");
+        while (!gameOver) {
+            System.out.print("\n1.Fight  2.Search  3.Rest  4.Status  5.Quit\nChoice: ");
+            int choice = in.nextInt();
+            if (choice == 1) {
+                health -= 20;
+                coins += 10;
+            }
+            else if (choice == 2) {
+                health -= 10;
+                coins += 20;
+            }
+            else if (choice == 3) {
+                health += 15;
+                coins -= 5;
+            }
+            else if (choice == 4) {
+                System.out.println("Health: " + health + " Coins: " + coins);
+            }
+            else if (choice == 5) {
+                System.out.println("Goodbye!");
+                gameOver = true;
+            }
+            else {
+                System.out.println("Invalid choice.");
+            }
+            if (coins >= 100) {
+                System.out.println("You Win!");
+                gameOver = true; }
+            if (health <= 0) {
+                System.out.println("Game Over!");
+                gameOver = true; }
+        }
+        in.close();
+    }
+}
